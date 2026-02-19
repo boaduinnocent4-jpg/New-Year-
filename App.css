@@ -1,0 +1,176 @@
+/* Additional App Styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure pinned sections stack correctly */
+.section-pinned {
+  will-change: transform;
+}
+
+/* Animation performance */
+.hero-headline,
+.hero-subheadline,
+.hero-cta,
+.hero-bg,
+.gospel-headline,
+.gospel-body,
+.gospel-card,
+.gospel-bg,
+.salvation-headline,
+.salvation-subheadline,
+.salvation-bg,
+.gateway-headline,
+.gateway-preview,
+.worship-headline,
+.worship-subheadline,
+.faith-headline,
+.faith-body,
+.faith-card,
+.prayer-headline,
+.prayer-subheadline,
+.prayer-cta {
+  will-change: transform, opacity;
+}
+
+/* Button hover effects */
+.btn-gold,
+.btn-gold-outline {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::before,
+.btn-gold-outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn-gold:hover::before,
+.btn-gold-outline:hover::before {
+  left: 100%;
+}
+
+/* Verse card styling */
+.verse-card {
+  position: relative;
+}
+
+.verse-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(135deg, rgba(212, 162, 79, 0.3), transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Reader panel styling */
+.reader-panel {
+  position: relative;
+}
+
+.reader-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(212, 162, 79, 0.03), transparent 30%);
+  pointer-events: none;
+}
+
+/* Select dropdown styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D4A24F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+select option {
+  background-color: #0B0F1C;
+  color: #F3F1E9;
+}
+
+/* Form input focus states */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px rgba(212, 162, 79, 0.2);
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  h2 {
+    font-size: 1.75rem !important;
+  }
+  
+  .section-pinned {
+    min-height: 100svh;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .hero-headline,
+  .hero-subheadline,
+  .hero-cta,
+  .gospel-headline,
+  .gospel-body,
+  .gospel-card,
+  .salvation-headline,
+  .salvation-subheadline,
+  .gateway-headline,
+  .gateway-preview,
+  .worship-headline,
+  .worship-subheadline,
+  .faith-headline,
+  .faith-body,
+  .faith-card,
+  .prayer-headline,
+  .prayer-subheadline,
+  .prayer-cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .grain-overlay,
+  nav,
+  .btn-gold,
+  .btn-gold-outline {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
